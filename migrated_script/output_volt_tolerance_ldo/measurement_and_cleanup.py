@@ -2,8 +2,6 @@ import time
 from pyftdi.i2c import I2cController
 import functional_register_map
 
-from testscripts.output_volt_tolerance_ldo import out_volt_tolerance
-
 # Global controller object
 controller: I2cController | None = None
 

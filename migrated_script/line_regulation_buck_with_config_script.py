@@ -50,6 +50,7 @@ def init(context, harness, logger):
 
     logger.info("Configuring GPIO")
     gpio = controller.get_gpio()
+    port = controller.get_port(0x08)
 
     # D4 = bit 4, configure as output
     gpio.set_direction(0x10, 0x10)
