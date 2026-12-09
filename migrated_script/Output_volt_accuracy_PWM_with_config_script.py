@@ -154,6 +154,8 @@ def measurement_and_cleanup(context, harness, logger):
 
             mm.transact("reset", {})
 
+            time.sleep(2)
+
             response = mm.transact("meas_volt", {})
 
             VBUCK[V_out] = response["raw_data"]
@@ -163,8 +165,6 @@ def measurement_and_cleanup(context, harness, logger):
                 "Input_Vin": Input_Vin,
                 "Measured_Vout": VBUCK[V_out]
             })
-
-            time.sleep(2)
 
             logger.info("\nBuck output voltage is:", VBUCK[V_out], "V")
 

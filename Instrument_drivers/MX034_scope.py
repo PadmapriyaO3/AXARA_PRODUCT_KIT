@@ -124,6 +124,22 @@ class MX034SCOPE:
 
         return screenshot
 
+    def wait_for_trigger(self, timeout_s=10):
+        original_timeout = self.scope.timeout
+
+        try:
+            self.scope.timeout = int(timeout_s * 1000)
+            self.scope.query("*OPC?")
+            return True
+
+        except pyvisa.VisaIOError:
+            self.scope.write("STOP")
+            self.scope.clear()
+            return False
+
+        finally:
+            self.scope.timeout = original_timeout
+
     def close(self):
         """Close VISA session."""
         self.scope.close()
