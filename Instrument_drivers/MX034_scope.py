@@ -110,36 +110,6 @@ class MX034SCOPE:
         undershoot_volts_mV = (abs(vbottom - Vneg_peak))*1000
         return undershoot_volts_mV
 
-    def capture_screenshot(self):
-        """Capture oscilloscope screenshot as PNG binary data."""
-
-        self.scope.write("SYSTem:DISPlay:UPDate ON")
-        self.scope.write("HCOPy:DEVice:LANGuage PNG")
-
-        screenshot = self.scope.query_binary_values(
-            "HCOPy:DATA?",
-            datatype="B",
-            container=bytes
-        )
-
-        return screenshot
-
-    def wait_for_trigger(self, timeout_s=10):
-        original_timeout = self.scope.timeout
-
-        try:
-            self.scope.timeout = int(timeout_s * 1000)
-            self.scope.query("*OPC?")
-            return True
-
-        except pyvisa.VisaIOError:
-            self.scope.write("STOP")
-            self.scope.clear()
-            return False
-
-        finally:
-            self.scope.timeout = original_timeout
-
     def close(self):
         """Close VISA session."""
         self.scope.close()
